@@ -1,0 +1,4 @@
+Bug found: Mybatis Plus Page class automatically returns records.size() if total == 0.
+ES 7+ returns total as {"value": 2113}, which wasn't being parsed correctly as a JSONObject, leaving total=0.
+Then Page returned 10.
+Fixed by manually parsing Map and using JSONObject instead of Page.

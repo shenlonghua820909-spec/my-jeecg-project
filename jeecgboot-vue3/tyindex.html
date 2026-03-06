@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>复旦大学图书馆 - 统一资源发现门户</title>
+  <style>
+    /* --- 基础重置 --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-color: #020b1f; /* 深底色兜底 */
+    }
+
+    /* --- 1. 顶部导航栏 --- */
+    .header {
+      height: 80px;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      position: relative;
+      z-index: 100;
+    }
+
+    /* Logo 区域模拟 */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img {
+      width: 42px;
+      height: 42px;
+      background-color: #1f2d50; /* 模拟校徽深蓝 */
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-text-cn {
+      font-size: 22px;
+      color: #1f2d50;
+      font-weight: bold;
+      letter-spacing: 2px;
+      font-family: "Songti SC", serif; /* 模拟衬线体 */
+    }
+    .logo-text-en {
+      font-size: 10px;
+      color: #1f2d50;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* 导航菜单 */
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+      font-size: 15px;
+      color: #333;
+      align-items: center;
+    }
+    .nav-item {
+      cursor: pointer;
+      position: relative;
+      padding: 5px 0;
+    }
+    .nav-item.active {
+      color: #5bb598; /* 激活色 */
+    }
+    .nav-item:hover {
+      color: #5bb598;
+    }
+
+    /* 顶部右上角的登录灰色块 */
+    .login-overlay {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #6c757d;
+      color: white;
+      font-size: 12px;
+      padding: 6px 20px;
+      z-index: 101;
+    }
+
+    /* --- 2. 主体区域 (深色科技背景) --- */
+    .hero-section {
+      flex: 1;
+      width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      /* 模拟截图的深蓝粒子背景 */
+      background: radial-gradient(circle at 50% 40%, #0d2556 0%, #030d24 70%, #000000 100%);
+      overflow: hidden;
+    }
+
+    /* 模拟粒子效果 (纯CSS装饰点) */
+    .particles {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: radial-gradient(#2c6e8f 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0.2;
+      mask-image: radial-gradient(circle at center, black 0%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at center, black 0%, transparent 80%);
+    }
+    /* 增加流光感 */
+    .glow-effect-left {
+      position: absolute;
+      left: -10%; top: 20%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(77, 182, 172, 0.15) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+    .glow-effect-right {
+      position: absolute;
+      right: -10%; bottom: 10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(30, 144, 255, 0.1) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+
+    /* --- 3. 核心内容区 --- */
+
+    /* 大标题 */
+    .main-title {
+      color: #ffffff;
+      font-size: 46px;
+      letter-spacing: 2px;
+      margin-bottom: 50px;
+      font-weight: 500;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+    }
+
+    /* >>>>> 【修改】试运行标签 (红色版) <<<<< */
+    .trial-badge {
+      font-size: 14px;
+      /* 修改颜色为明亮的红色 */
+      color: #ff5c5c;
+      border: 1px solid #ff5c5c;
+      /* 背景改为淡红色半透明 */
+      background-color: rgba(255, 92, 92, 0.15);
+      /* 发光改为红色光晕 */
+      box-shadow: 0 0 12px rgba(255, 92, 92, 0.25);
+
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-left: 18px;
+      font-weight: normal;
+      letter-spacing: 1px;
+      vertical-align: middle;
+      transform: translateY(-2px);
+    }
+
+    /* 搜索容器 */
+    .search-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      z-index: 2;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    /* 主搜索条 */
+    .search-bar {
+      flex: 1;
+      height: 60px;
+      background: #ffffff;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      padding: 5px;
+      padding-left: 25px;
+    }
+
+    /* 左侧下拉 */
+    .search-select {
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+      margin-right: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    .search-select::after {
+      content: "";
+      border-top: 5px solid #000;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      margin-left: 8px;
+    }
+
+    /* 输入框 */
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      color: #333;
+      background: transparent;
+    }
+    .search-input::placeholder {
+      color: #aaa;
+    }
+
+    /* 分割线 */
+    .divider-v {
+      width: 1px;
+      height: 24px;
+      background-color: #ddd;
+      margin: 0 15px;
+    }
+
+    /* 图标组 */
+    .icon-group {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-right: 10px;
+      color: #333;
+      cursor: pointer;
+    }
+    .ai-text {
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 绿色检索按钮 */
+    .btn-search {
+      background-color: #5bb598;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      height: 50px;
+      padding: 0 35px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .btn-search:hover { opacity: 0.9; }
+
+    /* 高级检索按钮 */
+    .btn-advanced {
+      height: 60px;
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 0 30px;
+      color: #000;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* 底部资源分类导航 */
+    .bottom-nav {
+      margin-top: 60px;
+      display: flex;
+      z-index: 2;
+    }
+    .b-nav-item {
+      color: #ffffff;
+      font-size: 16px;
+      padding: 0 30px;
+      position: relative;
+      cursor: pointer;
+      opacity: 0.9;
+    }
+    .b-nav-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 16px;
+      background-color: rgba(255,255,255,0.4);
+    }
+    .b-nav-item.active {
+      color: #5bb598;
+      font-weight: 500;
+      opacity: 1;
+    }
+
+    /* --- Footer --- */
+    .footer {
+      padding: 20px;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: rgba(0,0,0,0.2);
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- 右上角登录条 -->
+<div class="login-overlay">登录</div>
+
+<!-- 头部 -->
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-img">1905</div>
+    <div class="logo-text">
+      <span class="logo-text-cn">复旦大学 图书馆</span>
+      <span class="logo-text-en">FUDAN UNIVERSITY LIBRARY</span>
+    </div>
+  </div>
+
+  <nav class="nav-menu">
+    <div class="nav-item active">首页</div>
+    <div class="nav-item">我的图书馆</div>
+    <div class="nav-item">上架新书</div>
+    <div class="nav-item">读者荐购</div>
+    <div class="nav-item">网上专架</div>
+    <div class="nav-item">数据库导航</div>
+    <div class="nav-item">电子期刊导航</div>
+    <div class="nav-item">文献传递/馆际互借</div>
+    <div class="nav-item">简体中文 ⌄</div>
+  </nav>
+</header>
+
+<!-- 主视觉区 -->
+<section class="hero-section">
+  <!-- 装饰背景 -->
+  <div class="particles"></div>
+  <div class="glow-effect-left"></div>
+  <div class="glow-effect-right"></div>
+
+  <!-- 标题 + 试运行标签（红色） -->
+  <h1 class="main-title">
+    统一资源发现门户
+    <span class="trial-badge">试运行</span>
+  </h1>
+
+  <!-- 搜索区 -->
+  <div class="search-container">
+    <div class="search-bar">
+      <div class="search-select">全部</div>
+
+      <input type="text" class="search-input" placeholder="请输入检索内容...">
+
+      <div class="divider-v"></div>
+
+      <!-- 图标区 -->
+      <div class="icon-group">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+      </div>
+
+      <div class="icon-group ai-text">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+        </svg>
+        <span>AI检索</span>
+      </div>
+
+      <button class="btn-search">检索</button>
+    </div>
+
+    <!-- 高级检索按钮 -->
+    <button class="btn-advanced">高级检索</button>
+  </div>
+
+  <!-- 底部资源导航 -->
+  <div class="bottom-nav">
+    <div class="b-nav-item active">全部资源</div>
+    <div class="b-nav-item">书刊</div>
+    <div class="b-nav-item" style="text-align:center; line-height:1.2;">学术论文<br><span style="font-size:12px">(望道溯源)</span></div>
+    <div class="b-nav-item" style="text-align:center; line-height:1.2;">复旦大学<br>学位论文</div>
+    <div class="b-nav-item" style="text-align:center; line-height:1.2;">复旦大学<br>人文社科研究数据</div>
+    <div class="b-nav-item">特藏文献</div>
+    <div class="b-nav-item" style="text-align:center; line-height:1.2;">复旦大学<br>学术成果</div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>版权所有：复旦大学图书馆</span>
+      <span>上海市邯郸路220号 200433</span>
+      <span>联系我们：libref@fudan.edu.cn</span>
+    </div>
+  </footer>
+
+</section>
+
+</body>
+</html>

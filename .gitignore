@@ -1,15 +1,14 @@
-## ide
-**/.idea
-*.iml
-rebel.xml
+# Java
+**/target/
+**/*.class
+**/.idea/
+**/*.iml
 
-## backend
-**/target
-**/logs
+# Node / Vue
+**/node_modules/
+**/dist/
+**/.DS_Store
 
-## front
-**/*.lock
-os_del.cmd
-os_del_doc.cmd
-.svn
-derby.log
+# Cursor / VS Code
+.vscode/
+.cursor/

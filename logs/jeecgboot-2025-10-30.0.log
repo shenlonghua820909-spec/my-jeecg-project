@@ -1,0 +1,25 @@
+2025-10-30 13:39:02.724 [SpringApplicationShutdownHook] INFO  org.quartz.core.QuartzScheduler:585 - Scheduler MyScheduler_$_MacBook-Pro-M4-Pro.local1761619994860 paused.
+2025-10-30 13:39:02.727 [SpringApplicationShutdownHook] INFO  io.undertow:259 - stopping server: Undertow - 2.2.28.Final
+2025-10-30 13:39:02.729 [SpringApplicationShutdownHook] INFO  io.undertow.servlet:389 - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2025-10-30 13:39:02.732 [XNIO-1 I/O-2] ERROR org.xnio.listener:94 - XNIO001007: A channel event listener threw an exception
+java.util.concurrent.RejectedExecutionException: XNIO007007: Thread is terminating
+	at org.xnio.nio.WorkerThread.execute(WorkerThread.java:620)
+	at io.undertow.websockets.jsr.UndertowSession.close0(UndertowSession.java:362)
+	at io.undertow.websockets.jsr.UndertowSession.closeInternal(UndertowSession.java:242)
+	at io.undertow.websockets.jsr.UndertowSession$3$1.run(UndertowSession.java:402)
+	at io.undertow.websockets.jsr.UndertowSession$3.handleEvent(UndertowSession.java:411)
+	at io.undertow.websockets.jsr.UndertowSession$3.handleEvent(UndertowSession.java:389)
+	at org.xnio.ChannelListeners.invokeChannelListener(ChannelListeners.java:92)
+	at io.undertow.server.protocol.framed.AbstractFramedChannel$FrameCloseListener.handleEvent(AbstractFramedChannel.java:1085)
+	at io.undertow.server.protocol.framed.AbstractFramedChannel$FrameCloseListener.handleEvent(AbstractFramedChannel.java:1004)
+	at org.xnio.ChannelListeners.invokeChannelListener(ChannelListeners.java:92)
+	at org.xnio.conduits.WriteReadyHandler$ChannelListenerHandler.terminated(WriteReadyHandler.java:70)
+	at org.xnio.nio.NioSocketConduit.writeTerminated(NioSocketConduit.java:204)
+	at org.xnio.nio.NioSocketConduit.terminateWrites(NioSocketConduit.java:193)
+	at org.xnio.nio.NioSocketConduit.truncateWrites(NioSocketConduit.java:198)
+	at io.undertow.conduits.IdleTimeoutConduit.truncateWrites(IdleTimeoutConduit.java:387)
+	at org.xnio.conduits.ConduitStreamSinkChannel.close(ConduitStreamSinkChannel.java:186)
+	at org.xnio.IoUtils.safeClose(IoUtils.java:152)
+	at org.xnio.conduits.WriteReadyHandler$ChannelListenerHandler.forceTermination(WriteReadyHandler.java:57)
+	at org.xnio.nio.NioSocketConduit.forceTermination(NioSocketConduit.java:108)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:507)
